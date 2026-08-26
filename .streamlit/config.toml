@@ -1,0 +1,16 @@
+[server]
+# Prevents Streamlit's auto-reload file watcher from scanning every installed
+# package (including transformers' optional vision submodules) on each run.
+# This was producing harmless but very noisy "ModuleNotFoundError: torchvision"
+# tracebacks in the terminal. Doesn't affect app functionality — just quiets
+# startup logs. Restart the app manually after code changes instead of relying
+# on auto-reload.
+fileWatcherType = "none"
+
+[theme]
+base = "light"
+primaryColor = "#FF4B4B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#FAFAFA"
+textColor = "#1A1A1A"
+font = "sans serif"
