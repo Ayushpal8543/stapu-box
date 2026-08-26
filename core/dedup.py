@@ -16,10 +16,11 @@ Still backed by SQLite so it persists across sessions.
 import os
 import sqlite3
 import json
+import tempfile
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "history.db")
+DB_PATH = os.path.join(tempfile.gettempdir(), "stapu_history.db")
 SIMILARITY_THRESHOLD = 0.80  # cosine similarity above this = "same fact, reworded"
 
 _embedder = None
@@ -33,7 +34,6 @@ def get_embedder():
 
 
 def _get_conn():
-    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.execute(
         """
