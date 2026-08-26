@@ -1,3 +1,9 @@
+import os
+import streamlit as st
+
+# Streamlit Cloud secrets ko environment variable mein daal do
+if "GROQ_API_KEY" in st.secrets:
+    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
 """
 AI Sports Engagement Content Agent — Dashboard v7
 Run: streamlit run app.py
