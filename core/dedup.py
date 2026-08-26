@@ -33,6 +33,7 @@ def get_embedder():
 
 
 def _get_conn():
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.execute(
         """
